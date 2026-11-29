@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <!-- Add these Google Font links -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+    
+        <!-- Add Bootstrap Icons stylesheet -->
+       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+      
+        <meta charset="utf-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+             @font-face { 
+            font-family: 'Norwester'; 
+            font-style: normal; 
+            font-weight: 400; 
+            src: url(https://cdn.jsdelivr.net/fontsource/fonts/norwester@latest/latin-400-normal.woff2) format('woff2'), 
+                 url(https://cdn.jsdelivr.net/fontsource/fonts/norwester@latest/latin-400-normal.woff) format('woff'); 
+             }
+
+            #header {
+                position: fixed;
+                top: 0;
+                width: 100%;
+                height: 90px;
+                padding: 0;
+                margin: 0;
+                box-sizing: border-box;
+                z-index: 2000;
+            }
+            .header-content {
+                width: 100%;
+                height: auto;
+                background: transparent;
+                padding: 10px 0 0 0;
+            }
+            .screen-reader-text {
+                border: 0;
+                clip: rect(1px, 1px, 1px, 1px);
+                clip-path: inset(50%);
+                height: 1px;
+                margin: -1px;
+                overflow: hidden;
+                padding: 0;
+                position: absolute !important;
+                width: 1px;
+                word-wrap: normal  !important;
+                word-break: normal;
+            }
+            .branding{
+                height: 60px;
+                width: 60px;
+                background-color: transparent;
+                display: inline-block;
+                background-image: url('logo.png');
+                background-size: contain; 
+                background-position: center;
+                margin: 10px;
+                background-repeat: no-repeat;
+
+            }
+          .navbar-nav .nav-link{
+            font-family: 'Fredoka', sans-serif; /* Change to your preferred font */
+            font-weight: 900;
+            margin-left: 20px
+            }
+            .navbar-nav, #social, #header{
+               background-color: transparent;
+            }
+            #social i, .navbar-nav, .nav-link{
+                color: black !important;
+            }
+            #social #header{
+                float: none;
+                display: block;
+            }
+            #social{
+                padding: 10px;
+                margin-right: 3px;
+            }
+            #social i{
+                padding: 3px;
+                margin: 3px 20px 1px;
+                font-size: 2rem;
+            }
+            #social a {
+                 text-decoration: none; /* This removes the underline! */
+            }
+            .header-links {
+                display: inline-block;
+                text-align: right;
+                margin: 0;
+            }
+            .main{
+                margin: 0;
+                padding: 0;
+                border: 0;
+                font: inherit;
+                vertical-align: baseline;
+                bottom: 0; 
+                left: 0; 
+                right: 0; 
+                top: 0;
+            }
+            #title{
+                position: absolute;
+                text-align: center;
+                align-items: center;
+                top: 50%;
+                z-index: 300;
+                width: 100%;
+                color:#000;
+                /*border: 5px solid black;*/
+            } 
+            @media screen and (max-width: 1000px){
+                #title{
+                    top: 50%;
+                }
+            }   
+              @media screen and (max-width: 600px){
+                #title{
+                    top: 15%;
+                }
+            }    
+            img{
+                width: 100%;   
+                /*border: 5px solid black;*/
+                opacity: 0.8;
+            }
+            h2,h3, h4{
+                font-family: 'Fredoka', sans-serif;
+            }
+            
+            h1, h5, h6{
+                font-family: 'Norwester', 'Arial Black', sans-serif;   
+            }
+            h1{  font-size: 45px !important; 
+                margin: 30px;
+                padding: 10px;
+                 text-align: center;
+                display: block;
+            }
+            h5{
+                color:#ff8000c6 !important;
+                font-size:50px !important;
+                overflow-x: hidden;
+                /*font-weight:bold !important;
+                letter-spacing: -2px;*/
+            }
+
+            .calender{
+                font-weight: bold;
+                background-image:
+                    radial-gradient(closest-corner circle at 28% 42%, #ff8c2e, #facc33) !important;
+                background-clip: text;
+                color: transparent !important;
+            }
+            h2{
+                font-size: 20px !important;
+                margin-right: 50px;
+                margin-left: 50px;
+                text-align: center;
+                display: block;
+            }
+            h3, h2 {
+                 color: #ff8c2e !important;
+            }
+            h3{
+                display: block;
+                text-align: center;
+                margin-top: 50px !important;
+                font-size: 20px !important;
+                font-weight: bolder !important;
+            }
+            h6{
+                font-size: 20px !important;
+                color:#b95300 !important;
+            }
+            .content{
+                display: block;
+                width: 100%;
+                
+            }
+            .list{
+                font-weight: bold;
+                font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif, sans-serif;
+                text-align: left;
+                font-size: 130%;
+                display: block;
+            }
+             @media screen and (max-width: 766px){
+                #social i{
+                    margin: 3px;
+                }
+            }
+             #sns{
+                width:100%;
+                transform: translateY(250px);
+                margin: 0 !important; 
+                display: flex;
+            }
+             .y,.i{
+                padding: 15px;
+                font-weight: 350;
+                text-decoration: none;
+            }
+            .box-1, .box-2{
+                margin: 0;
+                padding: 0;
+                display: block;
+                text-align: center;
+                width: 50%;
+                height: 100%;    
+            }
+            .box-1{
+                border-right: 1px solid #000;
+            }
+            .content{
+                display: inline-block;
+                min-height: 200vh;
+                overflow-x: hidden;
+                /*border: 10px solid #000;*/
+            }
+            .powderpuff-audition{    
+                display: block;
+                text-align: center;
+                margin-top: 10px;
+                /*border: 10px solid #000;*/
+                }
+            .con-title{
+                width: 100%;
+                padding: 10px;
+                margin-top: 5px;
+            }
+            p, ol{
+                font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif, sans-serif;
+                color:#000;
+                margin: 20px;
+                padding: 10px;
+            }
+    
+            @keyframes fade-out{
+                from{opacity: 0}
+                to{opacity: 1}
+            }
+            .images{
+                display: flex;
+                position: relative;
+                align-content: flex-end;
+                justify-content: center;
+                z-index: -1000;
+            }
+              .description{
+            width: 100%;
+            /*height: 600px;*/
+            opacity: 1;
+            color:#000;
+            padding: 10px;
+            display: block;
+            text-align: center;
+            /*border: 5px solid blue;*/
+            z-index: 1; 
+        } 
+        .questions{
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-end;
+            align-items: baseline;
+        }
+
+
+           
+              ol, ul{
+               padding-left: 0 !important;
+              }
+                 .des-dear,.des-leak,.des-greedy{
+                display: block;
+                text-align: center;
+                padding: 10px !important;
+             
+              }
+             .application{
+                margin: 20px;
+                margin-bottom: 30px;
+             }
+ 
+                @media screen and (max-width: 800px){
+                .images{
+                    margin-top: 60px;
+                    /*border: 5px solid #000;*/
+                }
+                .videos, .folder{
+                    width: 100% !important;
+                }
+                h1{
+                    font-size: 40px !important;
+                }
+                .content{
+                    min-height: 200vh;
+                }
+               /* .description{
+                    padding: 10px;
+                }*/
+            }
+            .name{
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+            }
+           
+            @keyframes left-to-right{
+                0%{
+                    transform: translateX(-200px) scaleY(1.2);
+                    opacity:0
+                }
+                30%{
+                    opacity: 0.4;
+                }
+                100%{
+                    transform: translateX(220px) scaleY(1.2);
+                    opacity:0
+                }
+            }
+            @keyframes right-to-left{
+                0%{
+                    transform: translateX(200px) scaleY(1.2);
+                    opacity:0
+                }
+                50%{
+                    opacity:0.8
+                }
+                100%{
+                    transform: translateX(-200px) scaleY(1.2);
+                    opacity:0
+                }
+            }
+
+            .left-to-right{
+                animation-name: left-to-right;
+                animation-fill-mode: backwards;
+                animation-delay: 1s;
+                animation-duration: 10s;
+                animation-timing-function: linear;
+                animation-iteration-count: infinite;
+            }
+            .right-to-left{
+                animation-name: right-to-left;
+                animation-duration: 9s;
+                animation-timing-function: linear;
+                animation-iteration-count: infinite;
+            }
+       
+        .videos, .folder{
+           display: flex;
+           justify-content:center;
+           align-items: center;
+           height: 100px;
+           width: 50%;
+           background-color:#fbebc1;
+           border: 5px solid #ff8c2e98;
+           border-radius: 4px 10px 10px 4px;
+           margin: 10px auto;
+           overflow-x: hidden;
+        }
+        .folder:hover, .videos:hover{
+            background-color: #ff8c2ede;
+            color: white !important;
+        }
+        a:hover{
+            color: white !important;
+        }
+        .links-to-external{
+            display: block;
+            text-align: center;
+            /*border: 10px solid #000;*/
+            margin: 20px;
+        }
+        @keyframes leakit{
+            from{
+                transform: translateX(400px);
+            }
+            to{
+                transform: translateX(-700px);
+            }
+        }
+       @media screen and (max-width: 500px){
+             img{
+                    transform: translateY(-90px) !important;
+                }
+        }
+
+           
+
+
+
+
+        </style>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <title>BHS Popcorn Club</title>
+    </head>
+    <body style="background-color:  #fce3a2; margin:0; padding:0;">
+         <header id = "header" style = "top: 0px;">
+            <nav class="header-content navbar navbar-expand-md" role="navigation">
+                <a href = "index.html" class = "branding" aria-label = "Popcorn Club logo that links to the homepage">
+                    <span class = "screen-reader-text">Popcorn Club</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation" style="margin-right:20px;">
+                <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                    <ul class="navbar-nav">
+                        <li><a class="nav-link" href="highlights.html">Highlights</a></li>
+                        <li><a class="nav-link" href="calender.html">Calender</a></li>
+                        <li><a class="nav-link" href="aboutUs.html">About Us</a></li>
+                    </ul> 
+                    <!-- Social Media Links -->
+                    <section id="social" role="list" class="ms-auto d-flex align-items-center">
+                        <a href="https://www.instagram.com/bhspopcorn/" target="_blank">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@BhsPopcornn/" target="_blank">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                    </section>
+               </div>
+            </nav>   
+        </header>
+        <div class = "main">
+        <div class="content">
+            <section class="images">
+                <h1 id="title">11 DAYS UNTIL REVISION</h1>
+                <img class="newjeans" src="newjeans.jpg">
+            </section>
+            <section class="description" style="background-color: #fce3a2;">
+                <section class="photo-description"><p>Photo Credits: ADOR</p></section>
+                <section class="paragraph">
+                        <p><b style="color: red;">The 2026 Recision will begin at December 12th, 3pm and 7pm, at Tappan audotorium</b></p>
+                    <p>Welcome to our 2025 revision! Last year, our popcorn members peformed "Chk Chk Boom" by Stray Kids and "Supernatural" by New Jeans!! This year, we will perform...</p>
+                     <h5>DRUM ROLL PLEASE...</h5>
+                     <p><a href="https://youtu.be/kcelgrGY1h8?si=Xy91BmaEoDpMnXP4"><b>"New Jeans" by NewJeans</b></a> and <a href="https://www.youtube.com/watch?v=46h0LvDHgIs&list=RD46h0LvDHgIs&start_radio=1"><b>"Sun Kiss" by Tuide</b></a>!! "New Jeans" will be performed by freshman to junior members including: Misha, Anna, Ace, and Aoi!! "New Jeans" has been one of the most popular k-pop songs since it was released in 2023. NewJeans was one of the most famous k-pop groups after the group formed by Hybe Entertimant. However, for nine months from 2025, the group had paused activites. Despite this unfortune, NewJeans will be coming back although the official comeback date is yet to be anounced. Among NewJeans, the most popular song is "Ditto", which brought phonomenom into social media, streaming over 992.2 million streams on Spotify!! I personally reccomand this song so much!</p>
+                     <p>"Sun Kiss" will be much more exciting... it is led and perfomed by our future genetration -- freshman!! "SunKiss" is very popular korean pop sang by the new k-pop group called Tuide, formed by Hybe Entertainment in 2026. "Sun Kiss" broke a record for the longest-running 2026 girl group song in the top TWO on Apple Music Korea. On Nov 2026, Tuide perfoemed at both the 2026 Melon Music Awards, and the 2026 MAMA Awards only about 3 months after the debut!</p>
+                    </section>
+                <section class="links-to-external">
+                <a href="https://drive.google.com/drive/u/1/folders/1DLVslwejBIuVwBvfV7L1m2bP-f_z2IRK" style="color:#b95300"><h6 class="videos" style="margin: right-end;">Here's the link to our Revision practice videos!</h6></a>
+                </section>
+                <section class="questions"> 
+                <p>Feel Free to Contact at 27kain@brooklinek12.org, or 27shimm@brooklinek12.org to ask any questions!!</p></section>
+            </section>
+         </div>
+        </div>
+         
+         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+            <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+            <script src="revision.js"></script>
+    </body>
+</html>
