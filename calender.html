@@ -140,7 +140,6 @@
                  color: #ff8c2e !important;
             }
             .content{
-                display: block;
                 transform: translateY(80px);
                 padding:20px;
             }
@@ -180,35 +179,39 @@
                 border-right: 1px solid #000;
             }
             .content{
-                display: inline-block;
+                display: flex;
+                flex-direction: row;
+                gap: 20px;
                 min-height: 100vh;
                 padding: 20px;
                 margin-top: 60px;
                 /*border: 10px solid #000;*/
                 width: 100%;
             }
-             .event1{/*add more events*/
+             .event1, .event2{/*add more events*/
                 width: 310px;
                 height: 500px;
-                margin-right: 10px;
                 background-color:#f4d587;
-                border: 5px solid #ff8c2e;
-                box-shadow: 5px 5px 0px #ff8c2e;
+                border-style: solid;
+                border-color:  #ff8c2e;
+                border-width: 5px 7px 7px 5px;
+                box-shadow: 2px 2px 0px #ff8c2e;
                 border-radius: 10px;
             }
-            .event1:hover{
+            .event1:hover, .event2:hover{
                 transition-property: transform box-shadow;
                 transition-duration: 0.5s;
                 transition-timing-function: ease;
-                transform: translate(-4px, -2px);
-                border: 5px solid #ffb070;
-                box-shadow: 9px 7px 0px #ffb070
+                transform: translate(-0.4px, -1.85px);
+                border-color: #ffb070;
+                border-width: 5px 8px 8px 5px;
+                box-shadow: 5px 5px 0px #ffb070;
             }
               @media screen and (max-width: 800px){
                 .content{
                     display: block;
                 }
-                .event1{
+                .event1, .event2{
                     margin: 0 auto;
 
                 }
@@ -238,7 +241,7 @@
                 img{
                     width: 100%;
                 }
-                .event1{
+                .event1, .event2{
                     width: 98%;
                 }
                 .con-title{
@@ -298,6 +301,17 @@
                     <img src="audition.jpg">
                     <h3 class="con-title">Powderpuff audition is now open!!!</h3>
                     <p style="color:#ff8c2e">(9/20/2026)</p>
+                    <p class="con-title">click the box to learn more</p>
+                </span>
+                </a>
+            </section>
+
+            <section class="event2">
+                 <a href="revision.html" style="text-decoration: none">
+                <span class="powderpuff-audition">
+                    <img src="revision2026.jpg">
+                    <h3 class="con-title">14 days until Revision!</h3>
+                    <p style="color:#ff8c2e">(11/28/2026)</p>
                     <p class="con-title">click the box to learn more</p>
                 </span>
                 </a>
